@@ -1,0 +1,10 @@
+const config = {
+  extends: ['@commitlint/config-conventional'],
+  rules: {
+    'header-max-length': [2, 'always', 72],
+    'body-max-line-length': [1, 'always', 72],
+    'footer-max-line-length': [1, 'always', 100],
+  },
+}
+
+export default config

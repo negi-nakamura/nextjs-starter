@@ -1,0 +1,201 @@
+# COMMIT MESSAGE TEMPLATE
+# ============================================================
+# <type>(<scope>)!: <description>
+#
+# <body>
+#
+# <footer>
+#
+# Required : type, description
+# Optional : scope, ! (breaking change), body, footer
+#
+#
+# TYPES
+# ============================================================
+# feat     : Introduce a new feature
+# fix      : Fix a bug
+# docs     : Update documentation
+# style    : Format code without changing its behavior
+# refactor : Restructure code without fixing a bug or adding a feature
+# perf     : Improve performance
+# test     : Add or update tests
+# build    : Modify build tools or external dependencies
+# ci       : Modify CI/CD configuration or scripts
+# chore    : Perform routine maintenance
+# revert   : Revert a previous commit
+#
+#
+# SCOPES (OPTIONAL)
+# ============================================================
+# A scope identifies the affected part of the codebase.
+#
+# Examples:
+# auth, user, admin, database,
+# api, ui, validation, config, deps, security, routing
+#
+# Keep scopes short, meaningful, and consistent.
+# Omit the scope when the change is project-wide.
+#
+#
+# HEADER
+# ============================================================
+# - Use the imperative mood: add, fix, remove, update.
+# - Keep the header within 72 characters.
+# - Use lowercase types and scopes.
+# - Begin the description with a lowercase letter.
+# - Do not end the description with a period.
+# - Describe one logical change per commit.
+#
+# Good:
+# feat(auth): add email authentication
+# fix(api): handle expired sessions
+#
+# Bad:
+# added authentication
+# fixed some bugs
+# update files
+#
+#
+# BODY (OPTIONAL)
+# ============================================================
+# Separate the body from the header with a blank line.
+# Wrap body lines at approximately 72 characters.
+#
+# Explain:
+# - What changed?
+# - Why was the change necessary?
+# - What problem does it solve?
+# - Are there important decisions or trade-offs?
+#
+# Avoid repeating information already clear from the code.
+# Use paragraphs or bullet points when appropriate.
+# Skip the body for simple, self-explanatory changes.
+#
+#
+# FOOTER (OPTIONAL)
+# ============================================================
+# Separate the footer from the preceding text with a blank line.
+#
+# Issue references:
+# Closes: #123
+# Fixes: #456
+# Resolves: #789
+# Refs: #101
+#
+# Collaboration:
+# Co-authored-by: Name <email@example.com>
+#
+# Reverted commits:
+# Refs: abc1234
+#
+# Breaking changes:
+# BREAKING CHANGE: Describe the incompatible change and explain
+# how consumers should migrate.
+#
+# Add ! before the colon in the header to highlight a breaking
+# change. Prefer including a BREAKING CHANGE footer as well.
+#
+#
+# EXAMPLE 1: SIMPLE COMMIT
+# ============================================================
+# docs: update installation instructions
+#
+#
+# EXAMPLE 2: FEATURE WITH BODY
+# ============================================================
+# feat(auth): implement user authentication
+#
+# Integrate Better Auth with PostgreSQL to allow users
+# to securely access their accounts.
+#
+# Add email and password authentication, session management,
+# and server-side route protection.
+#
+#
+# EXAMPLE 3: BUG FIX WITH BODY AND FOOTER
+# ============================================================
+# fix(auth): prevent duplicate sign-ups
+#
+# Users could submit multiple sign-up requests by repeatedly
+# clicking the submit button while a request was pending.
+#
+# Disable submission during pending requests and enforce a
+# unique email constraint at the database level.
+#
+# Fixes: #42
+#
+#
+# EXAMPLE 4: FEATURE WITH BULLET POINTS
+# ============================================================
+# feat(user): add registration form
+#
+# Allow new users to submit their personal information
+# through a validated registration form.
+#
+# - Add form components using shadcn
+# - Validate user information using Zod
+# - Store submitted registrations in PostgreSQL
+# - Display validation and submission feedback
+#
+# Closes: #18
+# Refs: #12
+#
+#
+# EXAMPLE 5: BREAKING CHANGE
+# ============================================================
+# feat(api)!: restructure user response format
+#
+# Standardize API responses to provide consistent success
+# and error handling across user endpoints.
+#
+# BREAKING CHANGE: User records are now returned under
+# the data property. Clients must replace response.user
+# with response.data.
+#
+# Closes: #56
+#
+#
+# EXAMPLE 6: REFACTOR
+# ============================================================
+# refactor(auth): centralize session validation
+#
+# Multiple server-side modules perform identical session
+# validation, making authentication harder to maintain.
+#
+# Extract shared validation into a reusable authentication
+# utility without changing existing application behavior.
+#
+#
+# EXAMPLE 7: REVERT
+# ============================================================
+# revert: remove user caching
+#
+# Cached user records caused outdated profile data
+# to appear in the admin dashboard.
+#
+# Refs: abc1234
+#
+#
+# EXAMPLE 8: COLLABORATIVE COMMIT
+# ============================================================
+# feat(admin): add user management dashboard
+#
+# Allow admins to review, filter, and manage
+# registered users from a centralized dashboard.
+#
+# Closes: #35
+# Co-authored-by: Developer Name <developer@example.com>
+#
+#
+# CHECKLIST
+# ============================================================
+# [ ] Does the commit represent one logical change?
+# [ ] Is the commit type appropriate?
+# [ ] Is the scope meaningful, if provided?
+# [ ] Is the header concise and descriptive?
+# [ ] Does the body explain important context, if necessary?
+# [ ] Are relevant issues referenced?
+# [ ] Are breaking changes documented?
+# [ ] Have relevant lint, type, and test checks passed?
+#
+# Lines beginning with # are normally ignored by Git.
